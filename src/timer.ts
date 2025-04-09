@@ -247,12 +247,12 @@ export class Timer {
 	modeRestartingNotification(): void {
 		switch (this.mode) {
 			case (Mode.Pomo): {
-				new Notice(`Restarting pomodoro.`);
+				new Notice(`Continuing pomodoro timer.`);
 				break;
 			}
 			case (Mode.ShortBreak):
 			case (Mode.LongBreak): {
-				new Notice(`Restarting break.`);
+				new Notice(`Continuing break timer.`);
 				break;
 			}
 		}
