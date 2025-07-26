@@ -18,7 +18,7 @@
     "@types/jest": "^27.0.1",
     "@types/node": "^14.14.37",
     "jest": "^27.0.6",
-    "obsidian": "^0.12.0",
+    "obsidian": "^1.8.7",
     "rollup": "^2.32.1",
     "tslib": "^2.2.0",
     "typescript": "^4.2.4"
