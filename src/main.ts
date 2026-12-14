@@ -38,15 +38,14 @@ export default class PomoTimerPlugin extends Plugin {
 			this.statusBar.setText(await this.timer.setStatusBarText()), 500));
 
 		this.addCommand({
-			// 'satusbar' typo kept on purpose: renaming ids drops users' hotkeys and Commander buttons
-			id: 'start-satusbar-pomo',
+			id: 'start-statusbar-pomo',
 			name: 'Start pomodoro',
 			icon: 'play',
 			callback: () => this.timer.startTimer(Mode.Pomo)
 		});
 
 		this.addCommand({
-			id: 'pause-satusbar-pomo',
+			id: 'pause-statusbar-pomo',
 			name: 'Toggle timer pause',
 			icon: 'pause',
 			checkCallback: (checking: boolean) => {
@@ -61,7 +60,7 @@ export default class PomoTimerPlugin extends Plugin {
 		});
 
 		this.addCommand({
-			id: 'quit-satusbar-pomo',
+			id: 'quit-statusbar-pomo',
 			name: 'Quit timer',
 			icon: 'timer-off',
 			checkCallback: (checking: boolean) => {
@@ -74,6 +73,29 @@ export default class PomoTimerPlugin extends Plugin {
 				return false;
 			}
 		});
+
+		this.app.workspace.onLayoutReady(() => this.migrateHotkeys());
+	}
+
+	// Ids were misspelled 'satusbar' up to 0.1.15: move users' hotkeys to the fixed ids.
+	// hotkeyManager is undocumented, so any failure just leaves the old hotkeys unbound.
+	migrateHotkeys() {
+		try {
+			const hotkeys = (this.app as any).hotkeyManager;
+			let moved = false;
+			for (const cmd of ['start', 'pause', 'quit']) {
+				const oldId = `${this.manifest.id}:${cmd}-satusbar-pomo`;
+				const newId = `${this.manifest.id}:${cmd}-statusbar-pomo`;
+				const keys = hotkeys.customKeys[oldId];
+				if (!keys) continue;
+				if (!hotkeys.customKeys[newId]) hotkeys.setHotkeys(newId, keys);
+				hotkeys.removeHotkeys(oldId);
+				moved = true;
+			}
+			if (moved) hotkeys.save();
+		} catch (error) {
+			console.log('Could not migrate pomodoro hotkeys', error);
+		}
 	}
 
 
