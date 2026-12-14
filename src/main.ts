@@ -26,7 +26,7 @@ export default class PomoTimerPlugin extends Plugin {
 		/*Adds icon to the left side bar which starts the pomo timer when clicked
 		  if no timer is currently running, and otherwise quits current timer*/
 		if (this.settings.ribbonIcon === true) {
-			this.addRibbonIcon('clock', 'Start pomodoro', async () => {
+			this.addRibbonIcon('timer', 'Start pomodoro', async () => {
 				this.timer.onRibbonIconClick();
 			});
 		}
@@ -38,7 +38,7 @@ export default class PomoTimerPlugin extends Plugin {
 			this.statusBar.setText(await this.timer.setStatusBarText()), 500));
 
 		this.addCommand({
-			id: 'start-satusbar-pomo',
+			id: 'start-statusbar-pomo',
 			name: 'Start pomodoro',
 			icon: 'play',
 			checkCallback: (checking: boolean) => {
@@ -54,7 +54,7 @@ export default class PomoTimerPlugin extends Plugin {
 		});
 
 		this.addCommand({
-			id: 'pause-satusbar-pomo',
+			id: 'pause-statusbar-pomo',
 			name: 'Toggle timer pause',
 			icon: 'pause',
 			checkCallback: (checking: boolean) => {
@@ -70,9 +70,9 @@ export default class PomoTimerPlugin extends Plugin {
 		});
 
 		this.addCommand({
-			id: 'quit-satusbar-pomo',
+			id: 'quit-statusbar-pomo',
 			name: 'Quit timer',
-			icon: 'quit',
+			icon: 'timer-off',
 			checkCallback: (checking: boolean) => {
 				let leaf = this.app.workspace.activeLeaf;
 				if (leaf && this.timer.mode !== Mode.NoTimer) {
@@ -123,21 +123,21 @@ export default class PomoTimerPlugin extends Plugin {
 	}
 
 	async getDailyNoteFile(): Promise<TFile> {
-	try {
-		let file = getDailyNote(moment() as any, getAllDailyNotes()); // as any, because getDailyNote is importing its own Moment and I'm using Obsidian's
+		try {
+			let file = getDailyNote(moment() as any, getAllDailyNotes()); // as any, because getDailyNote is importing its own Moment and I'm using Obsidian's
 
-		if (!file) {
-			file = await createDailyNote(moment() as any);
-			console.log("Created daily note: " + file.path);
+			if (!file) {
+				file = await createDailyNote(moment() as any);
+				console.log("Created daily note: " + file.path);
+			}
+			return file as any;
 		}
-		return file as any;
+		catch (error) { // If entire folder does not exist
+			let dailyNoteFolder = getDailyNoteSettings().folder;
+			console.log("Creating daily note folder: " + dailyNoteFolder);
+			this.app.vault.createFolder(dailyNoteFolder);
+			let file = await createDailyNote(moment() as any);
+			return file as any;
+		}
 	}
-	catch (error) { // If entire folder does not exist
-		let dailyNoteFolder = getDailyNoteSettings().folder;
-		console.log("Creating daily note folder: " + dailyNoteFolder);
-		this.app.vault.createFolder(dailyNoteFolder);
-		let file = await createDailyNote(moment() as any);
-		return file as any;
-	}
-}
 }

@@ -247,12 +247,12 @@ export class Timer {
 	modeRestartingNotification(): void {
 		switch (this.mode) {
 			case (Mode.Pomo): {
-				new Notice(`Restarting pomodoro.`);
+				new Notice(`Continuing pomodoro timer.`);
 				break;
 			}
 			case (Mode.ShortBreak):
 			case (Mode.LongBreak): {
-				new Notice(`Restarting break.`);
+				new Notice(`Continuing break timer.`);
 				break;
 			}
 		}
@@ -282,7 +282,7 @@ export class Timer {
 		} else { //use file given in settings
 			let file = this.plugin.app.vault.getAbstractFileByPath(this.plugin.settings.logFile);
 
-			if (!file || file !instanceof TFolder) { //if no file, create
+			if (!file || file! instanceof TFolder) { //if no file, create
 				console.log("Creating pomodoro log file");
 				await this.plugin.app.vault.create(this.plugin.settings.logFile, "");
 			}
@@ -300,7 +300,7 @@ export class Timer {
 		await this.plugin.app.vault.adapter.write(filePath, existingContent + logText);
 	}
 
-	setLogFile(){
+	setLogFile() {
 		const activeView = this.plugin.app.workspace.getActiveFile();
 		if (activeView) {
 			this.activeNote = activeView;
@@ -326,7 +326,7 @@ function playNotification(): void {
 	audio.play();
 }
 
-function showSystemNotification(mode:Mode, useEmoji:boolean): void {
+function showSystemNotification(mode: Mode, useEmoji: boolean): void {
 	let text = "";
 	switch (mode) {
 		case (Mode.Pomo): {
