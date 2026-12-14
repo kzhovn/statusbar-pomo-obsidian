@@ -38,14 +38,15 @@ export default class PomoTimerPlugin extends Plugin {
 			this.statusBar.setText(await this.timer.setStatusBarText()), 500));
 
 		this.addCommand({
-			id: 'start-statusbar-pomo',
+			// 'satusbar' typo kept on purpose: renaming ids drops users' hotkeys and Commander buttons
+			id: 'start-satusbar-pomo',
 			name: 'Start pomodoro',
 			icon: 'play',
 			callback: () => this.timer.startTimer(Mode.Pomo)
 		});
 
 		this.addCommand({
-			id: 'pause-statusbar-pomo',
+			id: 'pause-satusbar-pomo',
 			name: 'Toggle timer pause',
 			icon: 'pause',
 			checkCallback: (checking: boolean) => {
@@ -60,7 +61,7 @@ export default class PomoTimerPlugin extends Plugin {
 		});
 
 		this.addCommand({
-			id: 'quit-statusbar-pomo',
+			id: 'quit-satusbar-pomo',
 			name: 'Quit timer',
 			icon: 'timer-off',
 			checkCallback: (checking: boolean) => {
