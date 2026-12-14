@@ -3,8 +3,6 @@ import { notificationUrl, whiteNoiseUrl } from './audio_urls';
 import { WhiteNoise } from './white_noise';
 import PomoTimerPlugin from './main';
 
-const electron = require("electron");
-
 const MILLISECS_IN_MINUTE = 60 * 1000;
 
 export const enum Mode {
@@ -348,17 +346,9 @@ function showSystemNotification(mode: Mode, useEmoji: boolean): void {
 	let emoji = useEmoji ? "🍅" : ""
 	let title = `Obsidian Pomodoro ${emoji}`;
 
-	// Show system notification
-	const Notification = (electron as any).remote.Notification;
-	const n = new Notification({
-		title: title,
-		body: text,
-		silent: true
-	});
-	n.on("click", () => {
-		n.close();
-	});
-	n.show();
+	// Web Notification needs no electron.remote, which Obsidian only keeps as a shim
+	const n = new Notification(title, { body: text, silent: true });
+	n.onclick = () => n.close();
 }
 
 

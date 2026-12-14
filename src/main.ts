@@ -41,16 +41,7 @@ export default class PomoTimerPlugin extends Plugin {
 			id: 'start-statusbar-pomo',
 			name: 'Start pomodoro',
 			icon: 'play',
-			checkCallback: (checking: boolean) => {
-				let leaf = this.app.workspace.activeLeaf;
-				if (leaf) {
-					if (!checking) {
-						this.timer.startTimer(Mode.Pomo);
-					}
-					return true;
-				}
-				return false;
-			}
+			callback: () => this.timer.startTimer(Mode.Pomo)
 		});
 
 		this.addCommand({
@@ -58,8 +49,7 @@ export default class PomoTimerPlugin extends Plugin {
 			name: 'Toggle timer pause',
 			icon: 'pause',
 			checkCallback: (checking: boolean) => {
-				let leaf = this.app.workspace.activeLeaf;
-				if (leaf && this.timer.mode !== Mode.NoTimer) {
+				if (this.timer.mode !== Mode.NoTimer) {
 					if (!checking) {
 						this.timer.togglePause();
 					}
@@ -74,8 +64,7 @@ export default class PomoTimerPlugin extends Plugin {
 			name: 'Quit timer',
 			icon: 'timer-off',
 			checkCallback: (checking: boolean) => {
-				let leaf = this.app.workspace.activeLeaf;
-				if (leaf && this.timer.mode !== Mode.NoTimer) {
+				if (this.timer.mode !== Mode.NoTimer) {
 					if (!checking) {
 						this.timer.quitTimer();
 					}

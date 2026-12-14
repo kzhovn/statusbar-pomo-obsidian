@@ -14,4 +14,6 @@
 ### Changed
 
 - Ribbon icon is now `timer` instead of `clock`. (#50)
+- System notifications use the web `Notification` API instead of `electron.remote`, which Obsidian only keeps as a compatibility shim.
+- Start pomodoro, Toggle timer pause and Quit timer no longer need an open pane to be available.
 - Bumped the `obsidian` dev dependency, clearing the moment audit advisories. Build only. (#53)
